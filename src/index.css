@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #faf6ef;
+  --color-cream-dark: #f3ecdd;
+  --color-green: #2e7d32;
+  --color-green-dark: #1b5e20;
+  --color-green-light: #43a047;
+  --color-gold: #c9a227;
+  --color-ink: #2b2320;
+}
+
+body {
+  background-color: #faf6ef;
+  color: #2b2320;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ---------- Print: only the receipt/report prints, nav + sidebar hidden ---------- */
+@media print {
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #fff;
+    color: #000;
+  }
+  .no-print { display: none !important; }
+}
